@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  # app:
+  #   extends:
+  #     file: ./docker/application/docker-compose.yml
+  #     service: app
+
+  rabbitmq-service:
+    extends:
+      file: ./docker/rabbitmq/docker-compose.yml
+      service: rabbitmq-service
+  postgres-service:
+    extends:
+      file: ./docker/postgres/docker-compose.yml
+      service: postgres-service
+
+networks:
+  ms_new_boilerplate_network:
+
+volumes:
+  postgres_data:
+    driver: local
